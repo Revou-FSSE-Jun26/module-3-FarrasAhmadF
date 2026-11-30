@@ -1,7 +1,5 @@
 # RevoCoffee — RevoShop Frontend
 
-**Live demo:** https://revocoffee.vercel.app
-
 ## Overview
 
 RevoCoffee is the RevoShop frontend: an online store for coffee equipment (grinders, scales, kettles and accessories), built with the Next.js App Router. Shoppers can browse and search the catalog, filter by category, availability and price, add items to a slide-out cart, check out with delivery, shipping and payment details, and follow or cancel their orders. Admins get a separate dashboard with store statistics and full management of products, categories, orders and users.
