@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Coffee, CreditCard, Lock, QrCode, Wallet, CircleCheck } from "lucide-react";
 import ProtectedRoute from "./ProtectedRoute";
 import { apiFetch } from "@/lib/api";
@@ -40,6 +40,32 @@ function Checkout() {
     const [placedOrder, setPlacedOrder] = useState<PlacedOrder | null>(null);
     const [discountCode, setDiscountCode] = useState('');
     const [discountError, setDiscountError] = useState('');
+    const previousItemCount = useRef<number | null>(null);
+
+    useEffect(() => {
+        if (!hydrated) return;
+
+        if (previousItemCount.current === null) {
+            previousItemCount.current = items.length;
+            return;
+        }
+
+        const wentFromEmptyToFilled = 
+            previousItemCount.current === 0 && items.length > 0;
+
+        if (wentFromEmptyToFilled) {
+            setPlacedOrder(null);
+            setForm({ ...EMPTY_CHECKOUT_FORM });
+            setTouched({});
+            setSubmitAttempted(false);
+            setSubmitting(false);
+            setServerError('');
+            setDiscountCode('');
+            setDiscountError('');
+        }
+
+        previousItemCount.current = items.length;
+    }, [hydrated, items]);
 
     const errors = validateCheckout(form);
     // Same pattern as the register form: errors show once a field is touched or after submit.
